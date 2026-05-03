@@ -116,10 +116,21 @@ const AppointmentList = () => {
             <Grid item xs={12}><TextField fullWidth select label="Patient" value={formData.patient_id} onChange={(e) => setFormData({ ...formData, patient_id: e.target.value })}>{patients.map(p => (<MenuItem key={p.id} value={p.id}>{p.name}</MenuItem>))}</TextField></Grid>
             <Grid item xs={12} sm={6}><TextField fullWidth label="Start Time" type="datetime-local" InputLabelProps={{ shrink: true }} value={formData.start_time} onChange={(e) => setFormData({ ...formData, start_time: e.target.value })} /></Grid>
             <Grid item xs={12} sm={6}><TextField fullWidth label="End Time" type="datetime-local" InputLabelProps={{ shrink: true }} value={formData.end_time} onChange={(e) => setFormData({ ...formData, end_time: e.target.value })} /></Grid>
-            <Grid item xs={12}>
+            <Grid item xs={12} sm={6}>
               <TextField fullWidth select label="Doctor" value={formData.doctor_id} onChange={(e) => setFormData({ ...formData, doctor_id: e.target.value })}>
                 {doctors.map(d => (<MenuItem key={d.id} value={d.id}>{d.name}</MenuItem>))}
               </TextField>
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField fullWidth select label="Status" value={formData.status} onChange={(e) => setFormData({ ...formData, status: e.target.value })}>
+                <MenuItem value="scheduled">Scheduled</MenuItem>
+                <MenuItem value="completed">Completed</MenuItem>
+                <MenuItem value="cancelled">Cancelled</MenuItem>
+                <MenuItem value="no-show">No Show</MenuItem>
+              </TextField>
+            </Grid>
+            <Grid item xs={12}>
+              <TextField fullWidth multiline rows={3} label="Notes" value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} />
             </Grid>
           </Grid>
         </Box></DialogContent>

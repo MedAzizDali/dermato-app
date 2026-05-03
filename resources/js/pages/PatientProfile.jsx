@@ -85,12 +85,41 @@ const PatientProfile = () => {
                       <Typography variant="subtitle1" fontWeight="bold">Visit on {dayjs(record.created_at).format('MMM D, YYYY')}</Typography>
                       <Typography variant="body2" color="textSecondary">Dr. {record.doctor.name}</Typography>
                     </Box>
-                    <Typography variant="body2" color="textSecondary">Diagnosis:</Typography>
-                    <Typography variant="body1" gutterBottom>{record.diagnosis}</Typography>
+                    <Grid container spacing={2}>
+                      <Grid item xs={12}>
+                        <Typography variant="body2" color="textSecondary">Diagnosis:</Typography>
+                        <Typography variant="body1">{record.diagnosis}</Typography>
+                      </Grid>
+                      {record.treatment && (
+                        <Grid item xs={12} sm={6}>
+                          <Typography variant="body2" color="textSecondary">Treatment:</Typography>
+                          <Typography variant="body1">{record.treatment}</Typography>
+                        </Grid>
+                      )}
+                      {record.prescription && (
+                        <Grid item xs={12} sm={6}>
+                          <Typography variant="body2" color="textSecondary">Prescription:</Typography>
+                          <Typography variant="body1">{record.prescription}</Typography>
+                        </Grid>
+                      )}
+                    </Grid>
                     {record.images?.length > 0 && (
-                      <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                      <Box sx={{ display: 'flex', gap: 1, mt: 2, flexWrap: 'wrap' }}>
                         {record.images.map((img, i) => (
-                          <Box key={i} component="img" src={img} sx={{ width: 80, height: 80, objectFit: 'cover', borderRadius: 1 }} />
+                          <Box
+                            key={i}
+                            component="img"
+                            src={img}
+                            onClick={() => window.open(img, '_blank')}
+                            sx={{
+                              width: 120,
+                              height: 120,
+                              objectFit: 'cover',
+                              borderRadius: 1,
+                              cursor: 'pointer',
+                              '&:hover': { opacity: 0.8 }
+                            }}
+                          />
                         ))}
                       </Box>
                     )}
